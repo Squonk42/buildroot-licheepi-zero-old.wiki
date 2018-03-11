@@ -240,6 +240,6 @@ licheepi-zero login: [    2.745605] g_cdc gadget: high-speed config #1: CDC Comp
 You can log in as a "**root**" user with the default password "**licheepi**".
 
 In order to have a fully working system, you may need to perform several steps in order:
-1. Expand the root partition and filesystem
+1. [[Expand the root partition and filesystem|Fresh-image-–-Expand-the-root-partition-and-filesystem]]
 2. Create a swap file to expand the virtual memory size
 3. Enable Wi-Fi
