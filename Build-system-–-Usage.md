@@ -117,13 +117,6 @@ make V=s 2>&1 | tee build.log | grep -i '[^_-"a-z]error[^_-.a-z]'
 
 The above saves a full verbose copy of the build output (with stdout piped to stderr) in ''build.log'' and shows errors on the screen (along with a few spurious instances of 'error').
 
-## Getting beep notification
-Depending on your CPU, the process will take a while, or while longer. If you want an acoustic notification, you could use `echo -e '\a'`:
-
-```bash
-make V=s ; echo -e '\a'
-```
-
 ## Cleaning Up
 You might need to clean your _build environment_ every now and then. The following make targets are useful for that job:
 
