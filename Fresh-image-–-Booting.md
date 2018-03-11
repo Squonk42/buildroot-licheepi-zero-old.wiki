@@ -242,4 +242,4 @@ You can log in as a "**root**" user with the default password "**licheepi**".
 In order to have a fully working system, you may need to perform several steps in order:
 1. [[Expand the root partition and filesystem|Fresh-image-–-Expand-the-root-partition-and-filesystem]]
 2. [[Create a swap file to expand the virtual memory size|Fresh-image-–-Expand-the-virtual-memory]]
-3. Enable Wi-Fi
+3. [[Turn on the Wi-Fi|Fresh-image-–-Turn-on-Wi-Fi]]
