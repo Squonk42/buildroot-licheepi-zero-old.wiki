@@ -180,4 +180,4 @@ git clone https://github.com/Squonk42/buildroot-licheepi-zero
 
 # Using the build system
 
-You are now ready to use the build system to create flashable images. Please refer to [[Build-system-–-Usage]].
+You are now ready to [[use the build system|Build-system-–-Usage]] to create flashable images.
