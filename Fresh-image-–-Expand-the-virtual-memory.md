@@ -13,7 +13,7 @@ This may look a lot compared to smaller MCUs with some tens of KB of RAM, but it
 
 It is possible to expand the size of the virtual memory beyond the actual physical memory by using a "**swap**" area (partition or file in our case), that will enable the CPU to swap in and out unused portions of the physical memory to the disk.
 
-Once you have [[expanded the root partition and filesystem|Expand-the-root-partition-and-filesystem]], you have enough space to do so. First, create a 128 MB swap file, format it and give it the right access rights by using:
+Once you have [[expanded the root partition and filesystem|Fresh-image-–-Expand-the-root-partition-and-filesystem]], you have enough space to do so. First, create a 128 MB swap file, format it and give it the right access rights by using:
 
 ```bash
 # dd if=/dev/zero of=/swap bs=1M count=128
