@@ -153,8 +153,8 @@ $ echo \
     x11-libs/gtk+:2 \
         | sed 's/\s/\n/g' \
             | sort \
-                | sudo tee /etc/portage/sets/openwrt-prerequisites \
-                    && sudo emerge -DuvNa '@openwrt-prerequisites'
+                | sudo tee /etc/portage/sets/buildroot-prerequisites \
+                    && sudo emerge -DuvNa '@buildroot-prerequisites'
 ```
 
 ## Distros with known issues
