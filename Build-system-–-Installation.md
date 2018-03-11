@@ -6,7 +6,7 @@ It is required that you use a Linux distribution (for example [Debian](https://e
 
 Ubuntu under [Windows Subsystem for Linux](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux) is not an officially supported environment, but it may work. [Cygwin](https://en.wikipedia.org/wiki/Cygwin) (Windows) is NOT supported because the file system isn't case-sensitive.
 
-## Prerequisites
+# Prerequisites
 
 To generate a flashable firmware image file with a size of e.g. 8MB, you need:
   * ca. 125 MB of hard disk space for the build system
@@ -16,7 +16,7 @@ To generate a flashable firmware image file with a size of e.g. 8MB, you need:
 
 :bulb: You may need more space if you add more packages.
 
-## Install procedure on Linux
+# Install procedure on Linux
 
   - Install ''[git](https://en.wikipedia.org/wiki/Git)'' , to conveniently download the source code, and your distro's default "[build tools](https://en.wikipedia.org/wiki/GNU_Build_System)" metapackage to do the cross-compilation process
   - Some packages might not available over git but only via "[subversion](https://en.wikipedia.org/wiki/Apache_Subversion)" (short: ''svn'') or "[mercurial](https://en.wikipedia.org/wiki/Mercurial)". If you want to obtain their source-code, you need to install svn and mercurial as well
@@ -25,7 +25,7 @@ To generate a flashable firmware image file with a size of e.g. 8MB, you need:
     * ''SED'' should not be set.  If it is, run ''`unset SED`'' before compiling.
     * ''GREP_OPTIONS'' should not have ''--initial-tab'' or other options affecting its output
 
-## Table of known prerequisites
+# Table of known prerequisites
 
 This table contains the package name for each build prerequisite in different GNU/Linux and Unix like distributions.
 
@@ -67,7 +67,7 @@ zlib, zlib-static| zlib1g-dev| zlib-devel| zlib-devel | zlib-devel| zlib-devel,z
 Unfortunately not all dependencies are checked by ''make config'', especially for packages.
 You may encounter compile errors because you need a specific library in your system, and the only way is to search the missing library from the compiler error log and see what package contains it in your own distro.
 
-## Examples of Package Installations
+# Examples of Package Installations
 
   * **Arch Linux**
 
@@ -159,11 +159,11 @@ $ echo \
                     && sudo emerge -DuvNa '@buildroot-prerequisites'
 ```
 
-## Distros with known issues
+# Distros with known issues
 
   * **alpine linux** uses musl as libc replacement. Some host tools fail to compile (mtd-utils, e2fsprogs). Detection possibly has to be overridden (gcc -dumpmachine outputs a result where some scripts will fail - tools/sed)
 
-## Downloading Sources
+# Downloading Sources
 
 Clone the Git repository using one of the following commands.
 
@@ -171,21 +171,13 @@ Clone the Git repository using one of the following commands.
 
  :warning: Do not download sources in a directory that has spaces in its parent folders or full path!
 
-### Master or HEAD (main development tree)
+## Master or HEAD (main development tree)
 The development branch contains the latest additions , and may have **experimental** or **unstable** code.
 
 ```bash
 git clone https://github.com/Squonk42/buildroot-licheepi-zero
 ```
 
-### 2018.02 branch
+# Using the build system
 
-The "2018.02" branch contains the baseline code for version 2018.02. This branch is intended to contain **stable** code with carefully selected fixes and updates backported from the development branch.
-
-To use this branch, you should first clone the Git repository using the **git clone** command shown above. Then move to the branch by using the **git checkout** command.
-
-```bash
-git checkout 2018.02
-```
-
- :warning: When changing branches, it is recommended to perform a throughout scrub of your source tree by using the **make distclean** command. This ensures that your source tree does not contain any build artifacts or configuration files from previous build runs.
+You are now ready to use the build system to create flashable images. Please refer to [[Build-system-–-Usage]].
