@@ -1,9 +1,22 @@
 # Expanding the root partition
 
-At the prompt of a freshly booted LicheePi Zero buildroot, enter:
+By default, the SD Card image is created with a small size (~70MB including the invisible U-Boot partition, the VFAT partition containing the kernel image and device tree, and the root partition itself). The root partition is 54.1MB, filled to 19% by default. This is on purpose, in order to have a lightweight image file that is easy to copy and flash.
+
+You can check that at the prompt of a freshly booted LicheePi Zero buildroot by entering:
 
 ```bash
-fdisk -u /dev/mmcblk0
+# df -h
+Filesystem                Size      Used Available Use% Mounted on
+/dev/root                54.1M      9.5M     40.4M  19% /
+devtmpfs                 26.9M         0     26.9M   0% /dev
+tmpfs                    27.4M         0     27.4M   0% /dev/shm
+tmpfs                    27.4M     28.0K     27.3M   0% /tmp
+tmpfs                    27.4M     20.0K     27.3M   0% /run
+```
+In order to resize it to fill in the whole SD card capacity, please enter:
+
+```bash
+# fdisk -u /dev/mmcblk0
 
 The number of cylinders for this disk is set to 486192.
 There is nothing wrong with that, but this is larger than 1024,
@@ -77,7 +90,7 @@ fdisk: WARNING: rereading partition table failed, kernel still uses old table: D
 As the warning states it, the kernel is still using the old partition table, so it is required to reboot the system asap:
 
 ```bash
-reboot
+# reboot
 ```
 
 # Expanding the root filesystem
@@ -85,7 +98,7 @@ reboot
 Upon reboot, log in again and resize the root filesystem by entering:
 
 ```bash
-resize2fs /dev/mmcblk0p2
+# resize2fs /dev/mmcblk0p2
 resize2fs 1.43.9 (8-Feb-2018)
 Filesystem at /dev/mmcblk0p2 is mounted on /; on-line resizing r[   16.392821] EXT4-fs (mmcblk0p2): resizing filesystem from 61440 to 15549440 blocks
 equired
@@ -93,4 +106,16 @@ old_desc_blocks = 1, new_desc_blocks = 60
 [   17.422340] EXT4-fs (mmcblk0p2): resized filesystem to 15549440
 [   17.465550] random: crng init done
 The filesystem on /dev/mmcblk0p2 is now 15549440 (1k) blocks long.
+```
+
+Now you can see that the root filesystem is much larger, filling in the whole SD card:
+
+```bash
+# df -h
+Filesystem                Size      Used Available Use% Mounted on
+/dev/root                14.4G     11.0M     13.8G   0% /
+devtmpfs                 26.9M         0     26.9M   0% /dev
+tmpfs                    27.4M         0     27.4M   0% /dev/shm
+tmpfs                    27.4M     28.0K     27.3M   0% /tmp
+tmpfs                    27.4M     20.0K     27.3M   0% /run
 ```
