@@ -1,6 +1,3 @@
-
-
-# Build system – Installation
 (Partly based on the [OpenWRT buildsystem Installation](https://openwrt.org/docs/guide-developer/build-system/install-buildsystem)).
 
 Buildroot is designed to run on Linux systems. A case-sensitive filesystem is required.
