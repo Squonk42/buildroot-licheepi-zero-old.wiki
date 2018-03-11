@@ -9,10 +9,12 @@ Ubuntu under [Windows Subsystem for Linux](https://en.wikipedia.org/wiki/Windows
 ## Prerequisites
 
 To generate a flashable firmware image file with a size of e.g. 8MB, you need:
-  * ca. 200 MB of hard disk space for the build system
-  * ca. 2.1 GB of hard disk space for source packages downloaded during build
+  * ca. 125 MB of hard disk space for the build system
+  * ca. 325 MB of hard disk space for source packages downloaded during build
   * ca. 3-4 GB of available hard disk space to build (i.e. cross-compile) and generate the firmware file
   * ca. 1-4 GB of RAM are needed for the compilation stage.(4GB of RAM are required for compilation of x86 firmwares)
+
+:bulb: You may need more space if you add more packages.
 
 ## Install procedure on Linux
 
@@ -173,7 +175,7 @@ Clone the Git repository using one of the following commands.
 The development branch contains the latest additions , and may have **experimental** or **unstable** code.
 
 ```bash
-git clone https://github.com/Squonk42/buildroot-licheepi_zero
+git clone https://github.com/Squonk42/buildroot-licheepi-zero
 ```
 
 ### 2018.02 branch
