@@ -11,7 +11,7 @@ Here, only 44MB are free to use, out of 54MB (the kernel itself is taking space!
 
 This may look a lot compared to smaller MCUs with some tens of KB of RAM, but it is low compared to desktop or server machines.
 
-It is possible to expand the size of the virtual memory beyond the actual physical memory by using a "**swap**" area (partition or file in our case), that will enable the CPU to swap in and out unused portions of the physcal memory to the disk.
+It is possible to expand the size of the virtual memory beyond the actual physical memory by using a "**swap**" area (partition or file in our case), that will enable the CPU to swap in and out unused portions of the physical memory to the disk.
 
 Once you have [[expanded the root partition and filesystem|Expand-the-root-partition-and-filesystem]], you have enough space to do so. First, create a 128 MB swap file, format it and give it the right access rights by using:
 
