@@ -13,7 +13,7 @@ tmpfs                    27.4M         0     27.4M   0% /dev/shm
 tmpfs                    27.4M     28.0K     27.3M   0% /tmp
 tmpfs                    27.4M     20.0K     27.3M   0% /run
 ```
-In order to resize it to fill in the whole SD card capacity, please enter:
+In order to resize the root partition to fill in the whole SD card capacity, please enter:
 
 ```
 # fdisk -u /dev/mmcblk0
