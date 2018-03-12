@@ -2,7 +2,7 @@
 
 :warning: Do not build in a directory that has spaces in its full path
 
-Write all command line commands for build system commands in a terminal window opened in the `<buildsystem root>` directory, e.g. `~/buildroot-licheepi_zero/` if you wrote the **git clone** command in your home folder (default terminal location).
+Write all command line commands for build system in a terminal window opened in the `<buildsystem root>` directory, e.g. `~/buildroot-licheepi_zero/` if you wrote the **git clone** command in your home folder (default terminal location).
 
 The build system usage follows a fixed scenario, with some optional steps:
 
