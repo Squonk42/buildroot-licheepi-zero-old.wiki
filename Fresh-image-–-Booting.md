@@ -2,7 +2,7 @@ Once the SD card is burned, you can insert it into your LicheePi Zero board, and
 
 Your new system should come up now and start a console on the UART0 serial port with the following output:
 
-```bash
+```
 U-Boot SPL 2017.01-rc2 (Mar 11 2018 - 19:51:49)
 DRAM: 64 MiB
 Trying to boot from MMC1
