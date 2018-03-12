@@ -4,7 +4,7 @@
 
 :warning: Do not build in a directory that has spaces in its full path
 
-Write all command line commands for build system in a terminal window opened in the `<buildsystem root>` directory, e.g. `~/buildroot-licheepi_zero/` if you wrote the **git clone** command in your home folder (default terminal location).
+Write all command line commands for build system in a terminal window opened in the **`<buildsystem root>`** directory, e.g. **`~/buildroot-licheepi_zero/`** if you wrote the **git clone** command in your home folder (default terminal location).
 
 The build system usage follows a fixed scenario, with some optional steps:
 
@@ -152,9 +152,9 @@ For more options, please read the [Buildroot Manual](https://buildroot.org/downl
 
 ## Locating Images
 
-After a successful build, the freshly built image(s) can be found below the newly created `<buildroot_dir>/output/images` directory.
+After a successful build, the freshly built image(s) can be found below the newly created **`<buildroot_dir>/output/images`** directory.
 
-E.g. if your <buildroot_dir> is `~/buildroot-licheepi-zero`, the binaries are in `~/buildroot-licheepi-zero/output/images`.
+E.g. if your **`<buildroot_dir>`** is **`~/buildroot-licheepi-zero`**, the binaries are in **`~/buildroot-licheepi-zero/output/images`**.
 
 # Firmware flashing
 
