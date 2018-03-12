@@ -1,6 +1,6 @@
 At the prompt of a LicheePi Zero buildroot, enter:
 
-```bash
+```
 # modprobe r8723bs
 [  853.590836] r8723bs: module is from the staging directory, the quality is unknown, you have been warned.
 [  853.608076] RTL8723BS: module init start
@@ -14,8 +14,8 @@ At the prompt of a LicheePi Zero buildroot, enter:
 
 Create a Wi-Fi authentication file by entering:
 
-```bash
-cat <<EOF > /etc/wpa_supplicant.conf
+```
+# cat <<EOF > /etc/wpa_supplicant.conf
 ctrl_interface=/var/run/wpa_supplicant
 ctrl_interface_group=0
 ap_scan=1
@@ -35,7 +35,7 @@ where "`<SSID>`" and "`<PASSWORD>`" are your actual credential for accessing the
 
 Then, start the wpa_supplicant authentication daemon by entering:
 
-```bash
+```
 # wpa_supplicant -Dnl80211 -iwlan0 -c/etc/wpa_supplicant.conf -B
 Successfully initialized wpa_supplicant
 rfkill: Cannot open RFKILL control device
@@ -55,7 +55,7 @@ rfkill: Cannot open RFKILL control device
 
 By default, a DHCP client daemon is launched, that will get you a dynamic IP address on the network. After a while you should see the assigned address using:
 
-```bash
+```
 # ifconfig wlan0
 wlan0     Link encap:Ethernet  HWaddr A0:2C:36:0F:99:01  
           inet addr:192.168.0.37  Bcast:192.168.0.255  Mask:255.255.255.0
@@ -68,7 +68,7 @@ wlan0     Link encap:Ethernet  HWaddr A0:2C:36:0F:99:01
 
 Here, we got "192.168.0.37". It is now possible to access the Internet:
 
-```bash
+```
 # ping www.google.com
 PING www.google.com (209.85.202.147): 56 data bytes
 64 bytes from 209.85.202.147: seq=0 ttl=45 time=47.600 ms
