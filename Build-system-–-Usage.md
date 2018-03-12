@@ -1,3 +1,5 @@
+(Partly based on the [OpenWRT buildsystem Usage](https://openwrt.org/docs/guide-developer/build-system/use-buildsystem)).
+
 :warning: Do everything as normal user, don't use root user or sudo!
 
 :warning: Do not build in a directory that has spaces in its full path
@@ -8,7 +10,7 @@ The build system usage follows a fixed scenario, with some optional steps:
 
   - [Update the sources](#updating-sources-with-git)
   - [Configure the firmware image](#image-configuration) you want to obtain
-  - [Start the build](#building-images). (automatically fetch or compile toolchain, cross-compile sources, and generate an image ready to be flashed)
+  - [Start the build](#building-images). (automatically fetch or compile toolchain, unpack, patch, configure and cross-compile sources, and generate an image ready to be flashed)
   - Proceed with the [firmware flashing](#firmware-flashing) instructions
 
 # Updating Sources with Git
@@ -27,7 +29,7 @@ Here is a list of typical actions:
   - run `make linux-menuconfig` to modify the Linux kernel settings;
   - run `make busybox-menuconfig` to modify the set of installed Busybox plugins;
   - run `make sources` to download all dependency source files before the build, also enabling multi-core compilation and off-line builds;
-  - run `make uboot-savedefconfig`, uboot-update-defconfig`, `make linux-savedefconfig`, `make linux-update-defconfig` or `make busybox-savedefconfig` to save/update the default configuration from the default one for the corresponding subsystem;
+  - run `make uboot-savedefconfig`, `uboot-update-defconfig`, `make linux-savedefconfig`, `make linux-update-defconfig` or `make busybox-savedefconfig` to save / update the default configuration from the current one for the corresponding subsystem;
 
 ## Setting the default configuration
 
@@ -40,7 +42,7 @@ will produce a default configuration of the target LicheePi Zero device and buil
 ## Download sources and multi core compile (optional)
 Before running the final make, it is best to issue the `make source` command first.
 
-This step will pre-fetch all source code for all dependencies, this enables you compile with more CPU cores (for example, make -j10, for 4 core, 8 thread CPU works great). 
+This step will pre-fetch all source code for all dependencies, this enables you compile with more CPU cores (for example, make -j9, for a 4 core, 8 thread CPU works great). 
 
 Pre-fetching all source code also enables making off-line builds.
 
@@ -66,11 +68,11 @@ To search for the package or feature in the tree, you can type the "/" key, and 
 
 For most packages and features, you have three options: ''y'', ''m'', ''n'' which are represented as follows:
 
-  * pressing ''**y**'' sets the ''**<*>**'' built-in label\\ This package will be compiled and included in the firmware image file.
-  * pressing ''**m**'' sets the ''**<M>**'' package label\\ This package will be compiled, but **not** included in the firmware image file. (E.g. to be installed with opkg after flashing the firmware image file to the device.)
+  * pressing ''**y**'' sets the ''**<*>**'' built-in label\\ This feature will be enabled or this package will be compiled and included in the firmware image file.
+  * pressing ''**m**'' sets the ''**<M>**'' modular label\\ This feature will be enabled or this package will be compiled, but **not** included in the firmware image file. This option is only available for the Linux kernel built with modules.
   * pressing ''**n**'' sets the ''**< >**'' excluded label\\ The source code will not be processed.
 
-When you save your configuration, the file **''<buildroot dir>/.config''** will be created according to your configuration.
+When you save your configuration, the file **`<buildroot dir>/.config`** will be created according to your configuration.
 
 ## Modify subsystem settings (optional)
 
@@ -78,7 +80,7 @@ As for the main buildroot settings, it is possible to modify the U-Boot bootload
 
 The configuration menu is similar to the main buildroot menuconfig, and the same options.
 
-When you save your configuration, the file **''<buildroot dir>/output/build/<subsystem>-<version>/.config''** will be created according to your configuration.
+When you save your configuration, the file **`<buildroot dir>/output/build/<subsystem>-<version>/.config`** will be created according to your configuration.
 
 # Building Images
 Everything is now ready for building the image(s), which is done with one single command:
@@ -120,6 +122,12 @@ The above saves a full verbose copy of the build output (with stdout piped to st
 ## Cleaning Up
 You might need to clean your _build environment_ every now and then. The following make targets are useful for that job:
 
+### Clean less
+Sometimes, you may just clean a single package (example with busybox):
+
+```bash
+make busybox/dirclean
+```
 ### Clean
 
 ```bash
@@ -142,12 +150,6 @@ There are numerous other functionalities in the build system, but the above shou
 
 For more options, please read the [Buildroot Manual](https://buildroot.org/downloads/manual/manual.html).
 
-### Clean less
-Sometimes, you may just clean a single package (example with busybox):
-
-```bash
-make busybox/dirclean
-```
 ## Locating Images
 
 After a successful build, the freshly built image(s) can be found below the newly created `<buildroot_dir>/output/images` directory.
@@ -156,4 +158,4 @@ E.g. if your <buildroot_dir> is `~/buildroot-licheepi-zero`, the binaries are in
 
 # Firmware flashing
 
-If the build goes through without error, you are ready to flash the resulting images to an SD card.
+If the build goes through without error, you are ready to [[flash the resulting images to an SD card|Flashing-the-image-file]].
