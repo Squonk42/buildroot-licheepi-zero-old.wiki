@@ -2,13 +2,13 @@
 
 :warning: Do not build in a directory that has spaces in its full path
 
-Write all command line commands for build system in a terminal window opened in the `<buildsystem root>` directory, e.g. `~/buildroot-licheepi_zero/` if you wrote the **git clone** command in your home folder (default terminal location).
+Write all command line commands for build system in a terminal window opened in the **`<buildsystem root>`** directory, e.g. **`~/buildroot-licheepi_zero/`** if you wrote the **git clone** command in your home folder (default terminal location).
 
 # Locating Images
 
 After a successful build, the freshly built image(s) can be found below the newly created `<buildroot_dir>/output/images` directory.
 
-E.g. if your <buildroot_dir> is `~/buildroot-licheepi-zero`, the binaries are in `~/buildroot-licheepi-zero/output/images`.
+E.g. if your **`<buildroot_dir>`** is **`~/buildroot-licheepi-zero`**, the binaries are in **`~/buildroot-licheepi-zero/output/images`**.
 
 ```bash
 $ tree output/images/
@@ -24,7 +24,7 @@ output/images/
 ├── u-boot-sunxi-with-spl.bin
 └── zImage
 ```
-Here, the image to consider for flashing is the "sdcard.img" file.
+Here, the image to consider for flashing is **`sdcard.img`** file.
 
 # Flashing image from the command line
 
@@ -49,7 +49,7 @@ sdc      8:32   1  14,9G  0 disk
 sr0     11:0    1  1024M  0 rom  
 
 ```
-You need to pay attention to for which device the "RM" column is set to 1: in this example, it is "sdc", with 2 partitions that are already present and have been mounted (this may not be the case).
+You need to pay attention for which device the "RM" column is set to 1: in this example, it is "sdc", with 2 partitions that are already present and have been mounted (this may not be the case).
 
 If some of the SD card partitions are mounted, you will have to unmount them using:
 
@@ -75,3 +75,10 @@ Alternatively, you can flash the image using the Etcher graphical tool to burn t
 Download this free tool from https://etcher.io/
 
 ![Etcher GUI](https://etcher.io/static/screenshot.gif)
+
+You can now insert the SD card into your LicheePi Zero board, and power it up.
+
+After [[booting|Fresh-image-–-Booting]], there are some intial tasks to perform:
+* [[Expand the root partition and filesystem|Fresh-image-–-Expand-the-root-partition-and-filesystem]]
+* [[Expand the virtual memory|Fresh-image-–-Expand-the-virtual-memory]]
+* [[Turn on Wi-Fi|Fresh-image-–-Turn-on-Wi-Fi]]
