@@ -28,7 +28,7 @@ Here is a list of typical actions:
   - run `make uboot-menuconfig` to modify the U-Boot bootloader settings;
   - run `make linux-menuconfig` to modify the Linux kernel settings;
   - run `make busybox-menuconfig` to modify the set of installed Busybox plugins;
-  - run `make sources` to download all dependency source files before the build, also enabling multi-core compilation and off-line builds;
+  - run `make source` to download all dependency source files before the build, also enabling multi-core compilation and off-line builds;
   - run `make uboot-savedefconfig`, `uboot-update-defconfig`, `make linux-savedefconfig`, `make linux-update-defconfig` or `make busybox-savedefconfig` to save / update the default configuration from the current one for the corresponding subsystem;
 
 ## Setting the default configuration
